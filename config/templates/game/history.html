@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}
+History
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h2>
+            Game History
+        </h2>
+
+        <table class="table table-striped">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Mode
+                    </th>
+
+                    <th>
+                        Result
+                    </th>
+
+                    <th>
+                        Date
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for game in games %}
+
+                <tr>
+
+                    <td>
+                        {{game.mode}}
+                    </td>
+
+                    <td>
+                        {{game.result}}
+                    </td>
+
+                    <td>
+                        {{game.played_at}}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

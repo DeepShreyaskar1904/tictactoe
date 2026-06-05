@@ -1,0 +1,293 @@
+/* ==========================
+   GLOBAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    transition:all .3s ease;
+    min-height:100vh;
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.card{
+    background:#1e293b;
+    color:white;
+    border-radius:15px;
+    transition:.3s;
+}
+
+/* ==========================
+   GAME BOARD
+========================== */
+
+.board{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,minmax(70px,120px));
+
+    gap:12px;
+
+    justify-content:center;
+
+    width:100%;
+
+    max-width:420px;
+
+    margin:25px auto;
+}
+
+/* ==========================
+   CELLS
+========================== */
+
+.cell{
+
+    aspect-ratio:1/1;
+
+    width:100%;
+
+    background:#334155;
+
+    color:white;
+
+    border:2px solid #475569;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:clamp(2rem,5vw,3rem);
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:.3s;
+}
+
+.cell:hover{
+
+    background:#475569;
+
+    transform:scale(1.05);
+}
+
+/* ==========================
+   STATUS
+========================== */
+
+#status{
+
+    font-size:clamp(14px,2vw,18px);
+
+    font-weight:600;
+
+    border-radius:10px;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+#friend-mode,
+#computer-mode,
+#theme-toggle,
+#restart{
+
+    border-radius:10px;
+
+    font-weight:600;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+
+    box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+
+/* ==========================
+   LINKS
+========================== */
+
+a{
+    text-decoration:none;
+}
+
+/* ==========================
+   LIGHT THEME
+========================== */
+
+.light-theme{
+
+    background:#f8fafc !important;
+
+    color:black !important;
+}
+
+.light-theme .card{
+
+    background:white !important;
+
+    color:black !important;
+}
+
+.light-theme .cell{
+
+    background:white;
+
+    color:black;
+
+    border:2px solid #333;
+}
+
+.light-theme .cell:hover{
+
+    background:#e5e7eb;
+}
+
+.light-theme #status{
+
+    color:black;
+}
+
+/* ==========================
+   PROFILE CARD
+========================== */
+
+.profile-card{
+
+    border-radius:15px;
+
+    padding:20px;
+}
+
+/* ==========================
+   TABLE
+========================== */
+
+.table-responsive{
+
+    overflow-x:auto;
+}
+
+.table{
+
+    min-width:600px;
+}
+
+/* ==========================
+   LARGE DESKTOP
+========================== */
+
+@media (min-width:1400px){
+
+    .board{
+
+        max-width:480px;
+    }
+}
+
+/* ==========================
+   LAPTOP
+========================== */
+
+@media (max-width:1200px){
+
+    .board{
+
+        max-width:380px;
+    }
+}
+
+/* ==========================
+   TABLET
+========================== */
+
+@media (max-width:768px){
+
+    .board{
+
+        max-width:320px;
+
+        gap:10px;
+    }
+
+    h1{
+
+        font-size:2rem;
+    }
+
+    .btn{
+
+        width:100%;
+
+        margin-bottom:10px;
+    }
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width:576px){
+
+    .board{
+
+        max-width:280px;
+
+        gap:8px;
+    }
+
+    .card{
+
+        padding:10px;
+    }
+
+    h1{
+
+        font-size:1.7rem;
+    }
+
+    h5{
+
+        font-size:1rem;
+    }
+}
+
+/* ==========================
+   VERY SMALL DEVICES
+========================== */
+
+@media (max-width:350px){
+
+    .board{
+
+        max-width:240px;
+    }
+
+    .cell{
+
+        font-size:1.5rem;
+    }
+}

@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+
+                    <h2>
+                        {{ request.user.username }}
+                    </h2>
+
+                    <p class="text-muted">
+                        {{ request.user.email }}
+                    </p>
+
+                </div>
+
+                <hr>
+
+                <h3 class="mb-4">
+                    Statistics
+                </h3>
+
+                <div class="row">
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card text-center">
+
+                            <div class="card-body">
+
+                                <h2>
+                                    {{ total_games }}
+                                </h2>
+
+                                <p>
+                                    Total Games
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card text-center">
+
+                            <div class="card-body">
+
+                                <h2>
+                                    {{ wins }}
+                                </h2>
+
+                                <p>
+                                    Wins
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card text-center">
+
+                            <div class="card-body">
+
+                                <h2>
+                                    {{ losses }}
+                                </h2>
+
+                                <p>
+                                    Losses
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card text-center">
+
+                            <div class="card-body">
+
+                                <h2>
+                                    {{ draws }}
+                                </h2>
+
+                                <p>
+                                    Draws
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card mt-4">
+
+                    <div class="card-body text-center">
+
+                        <h3>
+                            Win Rate
+                        </h3>
+
+                        <h1>
+                            {{ win_rate }}%
+                        </h1>
+
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-4">
+
+                    <a
+                        href="/home/"
+                        class="btn btn-primary"
+                    >
+                        Back To Game
+                    </a>
+
+                    <a
+                        href="/history/"
+                        class="btn btn-secondary"
+                    >
+                        View History
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
