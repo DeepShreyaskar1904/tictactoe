@@ -8,23 +8,47 @@ Register
 
 <div class="row justify-content-center">
 
-    <div class="col-md-5">
+    <div class="col-lg-5 col-md-7 col-sm-10">
 
-        <div class="card shadow">
+        <div class="card shadow-lg border-0">
 
-            <div class="card-body">
+            <div class="card-body p-4">
 
-                <h2 class="text-center mb-4">
-                    Register
+                <h2 class="text-center mb-4 fw-bold">
+                    Create Account
                 </h2>
+
+                <!-- Messages -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show">
+
+                            {{ message }}
+
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
 
                 <form method="POST">
 
                     {% csrf_token %}
 
+                    <!-- Username -->
+
                     <div class="mb-3">
 
-                        <label>
+                        <label class="form-label fw-semibold">
                             Username
                         </label>
 
@@ -32,27 +56,37 @@ Register
                             type="text"
                             name="username"
                             class="form-control"
+                            placeholder="Enter Username"
+                            required
+                            minlength="3"
+                            maxlength="20"
                         >
 
                     </div>
 
+                    <!-- Email -->
+
                     <div class="mb-3">
 
-                        <label>
-                            Email
+                        <label class="form-label fw-semibold">
+                            Email Address
                         </label>
 
                         <input
                             type="email"
                             name="email"
                             class="form-control"
+                            placeholder="Enter Email"
+                            required
                         >
 
                     </div>
 
+                    <!-- Password -->
+
                     <div class="mb-3">
 
-                        <label>
+                        <label class="form-label fw-semibold">
                             Password
                         </label>
 
@@ -60,23 +94,41 @@ Register
                             type="password"
                             name="password"
                             class="form-control"
+                            placeholder="Enter Password"
+                            required
+                            minlength="6"
                         >
+
+                        <small class="text-muted">
+
+                            Password must contain at least
+                            6 characters
+
+                        </small>
 
                     </div>
 
+                    <!-- Submit -->
+
                     <button
-                        class="btn btn-primary w-100"
+                        type="submit"
+                        class="btn btn-primary w-100 py-2"
                     >
                         Register
                     </button>
 
                 </form>
+
+                <hr>
+
                 <p class="text-center mb-0">
 
-                    Do have an account?
+                    Already have an account?
 
-                    <a href="/login/"
-                       class="text-decoration-none fw-bold">
+                    <a
+                        href="{% url 'login' %}"
+                        class="text-decoration-none fw-bold"
+                    >
                         Login Here
                     </a>
 

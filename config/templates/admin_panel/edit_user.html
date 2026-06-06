@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit User
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+
+                    <h3 class="mb-0">
+                        Edit User
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="alert alert-{{ message.tags }}">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Username
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="username"
+                                value="{{ user_obj.username }}"
+                                class="form-control"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Email
+
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                value="{{ user_obj.email }}"
+                                class="form-control"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                type="checkbox"
+                                name="is_staff"
+                                class="form-check-input"
+                                id="staffCheck"
+                                {% if user_obj.is_staff %}
+                                checked
+                                {% endif %}
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="staffCheck"
+                            >
+                                Staff User
+                            </label>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-success"
+                        >
+                            Update User
+                        </button>
+
+                        <a
+                            href="{% url 'admin_dashboard' %}"
+                            class="btn btn-secondary"
+                        >
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
